@@ -1,24 +1,39 @@
-# taf-gromacs
+# GROMACS
 
-TAFFISH command wrapper for [GROMACS](https://www.gromacs.org/) molecular
-dynamics preparation, CPU simulation and trajectory analysis.
+GROMACS runs molecular dynamics simulations on CPUs and analyzes the resulting trajectories.
 
-| Package | Value |
-| --- | --- |
-| Version | `2026.4-r1` |
-| Command | `taf-gromacs` |
-| Image | `ghcr.io/taffish/gromacs:2026.4-r1` |
-| Native platforms | `linux/amd64`, `linux/arm64` |
-| Profile | CPU, mixed precision, thread-MPI/OpenMP, FFTW3, portable scalar SIMD |
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-This successor updates 2026.3 to the official 2026.4 source without changing
-upstream algorithms. It is a portable baseline, not a hardware-tuned HPC build.
-RDTSCP timing is disabled explicitly: some virtual CPUs mask that instruction,
-and upstream otherwise refuses to start mdrun even with scalar SIMD selected.
+**TAFFISH Tool** · `gromacs` · `2026.4-r1` · [Upstream](https://www.gromacs.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/gromacs/2026.4-r1/)
 
-## Install and get started
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-After this candidate is published and indexed:
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install gromacs 2026.4-r1
+```
+
+## Quick Start
+
+Place `water input.gro` in a writable directory and use a new `water output.pdb` path. Preserve both layers of quotes for the spaces.
+
+```sh
+taf-gromacs-v2026.4-r1 gmx editconf -f "'water input.gro'" -o "'water output.pdb'"
+```
+
+Open `water output.pdb` to inspect the converted coordinates.
+
+## Usage
+
+### Install and get started
+
+Install this release from TAFFISH Hub:
 
 ```sh
 taf update
@@ -45,7 +60,17 @@ export TAFFISH_CONTAINER_BACKEND=podman
 export TAFFISH_CONTAINER_BACKEND=apptainer
 ```
 
-## Common tasks, inputs and outputs
+### TAFFISH help
+
+```sh
+taf-gromacs-v2026.4-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/gromacs/2026.4-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Common tasks, inputs and outputs
 
 Use a writable project directory. The wrapper mounts the current directory;
 keep input paths within it, or explicitly mount external resources as below.
@@ -85,7 +110,33 @@ taf-gromacs gmx editconf -f "'water input.gro'" -o "'water output.pdb'"
 Use uncompressed input for this path; upstream compressed-input subprocesses
 have a separate shell-quoting limitation.
 
-## Resources and administrator-once sharing
+## Technical Details
+
+Release: [v2026.4-r1](https://github.com/taffish/gromacs/tree/v2026.4-r1) · [Package manifest](https://github.com/taffish/gromacs/blob/a94cdadfdff5e80c632881ec3cf35f632533e084/taffish.toml) · Image: `ghcr.io/taffish/gromacs:2026.4-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH command wrapper for [GROMACS](https://www.gromacs.org/) molecular
+dynamics preparation, CPU simulation and trajectory analysis.
+
+| Package | Value |
+| --- | --- |
+| Version | `2026.4-r1` |
+| Command | `taf-gromacs` |
+| Image | `ghcr.io/taffish/gromacs:2026.4-r1` |
+| Native platforms | `linux/amd64`, `linux/arm64` |
+| Profile | CPU, mixed precision, thread-MPI/OpenMP, FFTW3, portable scalar SIMD |
+
+This successor updates 2026.3 to the official 2026.4 source without changing
+upstream algorithms. It is a portable baseline, not a hardware-tuned HPC build.
+RDTSCP timing is disabled explicitly: some virtual CPUs mask that instruction,
+and upstream otherwise refuses to start mdrun even with scalar SIMD selected.
+
+</details>
+
+<details>
+<summary>Resources and administrator-once sharing</summary>
 
 **Bundled small resources:** the exact source archive contains the standard
 force fields, solvent coordinates and topology tables, installed read-only at
@@ -137,7 +188,10 @@ Select the intended field explicitly with `pdb2gmx -ff`; avoid duplicate names.
 To disable additional sharing, omit the bind and `env GMXLIB=...`.
 Neither resource lookup nor a missing member triggers a network download.
 
-## Capability and backend boundaries
+</details>
+
+<details>
+<summary>Capability and backend boundaries</summary>
 
 | Surface | Docker | Podman | Apptainer |
 | --- | --- | --- | --- |
@@ -177,7 +231,10 @@ explicitly. Use uncompressed input for paths containing spaces: upstream
 compressed-input shell commands do not quote every path. Standard GROMACS
 trajectory readers do not require VMD plugins.
 
-## Build, provenance and verification
+</details>
+
+<details>
+<summary>Build, provenance and verification</summary>
 
 From this app's root, matching canonical Action `context: .`:
 
@@ -242,9 +299,17 @@ upstream manpages and auxiliary metadata are retained. Image inspect/history,
 directory profiles and missing-library checks were recorded for both platforms.
 `taf check`, documentation review, upstream no-write check and remote-checked
 publish dry-run passed. Final target cleanup is recorded separately in the
-maintainer handoff. This is a publish-ready candidate, not an actual publication.
+maintainer handoff. These checks document readiness at the time of testing, not publication itself.
 
-## License and upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: LGPL-2.1-or-later.
+
+### License and upstream
 
 The TAFFISH wrapper repository is Apache-2.0. GROMACS and bundled distribution
 material retain their upstream LGPL-2.1-or-later and component notices;
@@ -256,3 +321,7 @@ third-party scientific parameter sets require their own license review.
 - [Visualization guidance](https://manual.gromacs.org/2026.4/how-to/visualize.html)
 - Software DOI: `10.5281/zenodo.23102386` (2026.4 CITATION.cff).
 - Abraham et al. 2015: `10.1016/j.softx.2015.06.001`.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
