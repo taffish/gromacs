@@ -8,6 +8,10 @@ GROMACS runs molecular dynamics simulations on CPUs and analyzes the resulting t
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+GROMACS 2026.4 includes `gmx` and built-in force-field data for molecular dynamics and trajectory analysis. Select tools as `gmx` subcommands. This headless CPU build supports thread-MPI and OpenMP. GPU support, external MPI and graphical viewers are absent.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
